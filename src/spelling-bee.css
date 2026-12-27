@@ -27,3 +27,20 @@
   color: #000;
   font-weight: 700;
 }
+
+/* Line up the top of the text entry with the rank line, which is 18px into its
+   column. */
+@media (min-width: 768px) {
+  .sb-controls-box {
+    align-items: flex-start !important;
+    box-sizing: border-box;
+    padding-top: 18px;
+  }
+
+  /* Messages normally pop up above the text entry, where the page header would
+     now cover them. Show them just below it instead. */
+  .sb-message-box {
+    top: 48px !important;
+    z-index: 5;
+  }
+}
