@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "NYT Puzzles UI",
+  "version": "0.2.0",
+  "description": "Usability tweaks for New York Times puzzles on a 1080p desktop display.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nyt-puzzles-ui@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.nytimes.com/puzzles/spelling-bee*",
+        "https://www.nytimes.com/games/connections*",
+        "https://www.nytimes.com/games/strands*",
+        "https://www.nytimes.com/puzzles/letter-boxed*",
+        "https://www.nytimes.com/crosswords/game/*"
+      ],
+      "js": [
+        "src/view.js",
+        "src/autoplay.js"
+      ],
+      "css": [
+        "src/view.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.nytimes.com/puzzles/spelling-bee*"
+      ],
+      "js": [
+        "src/spelling-bee.js"
+      ],
+      "css": [
+        "src/spelling-bee.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.nytimes.com/games/connections*"
+      ],
+      "js": [
+        "src/connections.js"
+      ],
+      "css": [
+        "src/connections.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.nytimes.com/puzzles/letter-boxed*"
+      ],
+      "js": [
+        "src/letter-boxed.js"
+      ],
+      "css": [
+        "src/letter-boxed.css"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

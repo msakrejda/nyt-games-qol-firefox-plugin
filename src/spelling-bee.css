@@ -1,0 +1,29 @@
+/* Replace the horizontally paged word list with a vertically scrolling one.
+   Words run left to right so scroll position follows alphabetical order. */
+.sb-wordlist-pag {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scroll-snap-type: none !important;
+  scrollbar-width: thin !important;
+}
+
+.sb-wordlist-items-pag {
+  flex-flow: row wrap !important;
+  height: max-content !important;
+}
+
+.sb-wordlist-scroll-anchor,
+.sb-kebob {
+  display: none !important;
+}
+
+/* Found words that start with what's typed, and the exact word if found. */
+.sb-wordlist-items-pag > li.nytp-match {
+  background: color-mix(in srgb, #f7da21 35%, transparent);
+}
+
+.sb-wordlist-items-pag > li.nytp-found {
+  background: #f7da21;
+  color: #000;
+  font-weight: 700;
+}

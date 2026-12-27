@@ -1,0 +1,57 @@
+/* The --nytp-* properties are set by view.js. */
+
+.nytp-cursor-idle,
+.nytp-cursor-idle * {
+  cursor: none !important;
+}
+
+/* --- Bigger boards --- */
+
+[class*="styles-module_wrapper__"]:has(> [class*="styles-module_content__"]) {
+  zoom: var(--nytp-strands-zoom, 1);
+}
+
+.sb-controls {
+  zoom: var(--nytp-bee-zoom, 1);
+}
+
+/* NYT limits the crossword to 660px tall and 1132px wide. Fill the height left
+   by the header and the puzzle's toolbar, and make it wide enough that the
+   square grid (48% of the width) isn't limited by it. 106px is the clue bar,
+   its margin and the layout's padding. */
+@media (min-width: 1025px) {
+  .xwd__layout_puzzle--desktop {
+    --nytp-height: max(660px, calc(var(--nytp-available-height, 716px) - 56px));
+    box-sizing: border-box;
+    height: var(--nytp-height);
+    max-height: none;
+    max-width: min(98vw, calc((var(--nytp-height) - 106px) / 0.48 + 20px));
+  }
+
+  .xwd__layout_puzzle--desktop .xwd__layout--cluelists {
+    max-height: 100%;
+  }
+
+  /* --- Larger crossword clues --- */
+
+  /* Fixed height, so that long clues don't resize the grid. */
+  .xwd__clue-bar-desktop--bar {
+    box-sizing: border-box;
+    flex: none;
+    font-size: 26px;
+    height: 76px;
+  }
+
+  .xwd__clue-bar-desktop--text {
+    line-height: 1.2;
+  }
+
+  .xwd__clue--li {
+    font-size: 20px;
+  }
+
+  .xwd__clue--label {
+    flex-shrink: 0;
+    min-width: 1.8em;
+  }
+}

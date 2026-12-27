@@ -1,0 +1,16 @@
+.nytp-letters {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lb-square-container > canvas,
+.nytp-letters,
+.nytp-letters text {
+  transition: transform 350ms ease-in-out;
+}
+
+/* It's focused all the time and already has a caret. */
+#letter-boxed-word-input:focus {
+  outline: none;
+}

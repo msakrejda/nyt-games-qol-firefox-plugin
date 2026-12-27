@@ -1,0 +1,5 @@
+[class*="Card-module_label__"]:has(input:focus-visible) {
+  outline: 4px solid #005fcc !important;
+  outline-offset: 2px;
+  z-index: 2;
+}
