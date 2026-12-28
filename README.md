@@ -12,7 +12,7 @@ maximized window on a 1080p display. Requires Firefox 140+.
 - **Connections**: arrow keys move between cards, Space selects, Enter submits.
 - **Strands**: larger grid.
 - **Letter Boxed**: the input is focused by default. Space rotates the square 90°
-  clockwise.
+  clockwise. The toolbar with yesterday's answers stays in view, at the top right.
 - **Crossword**: the grid fills the window height, with larger clue text. The bottom of the grid sits just above the bottom of the
   viewport, and the clue lists end level with it.
 
