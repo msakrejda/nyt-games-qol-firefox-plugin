@@ -8,13 +8,15 @@
   // Exact labels, to leave alone "View Results", "Admire puzzle", and so on.
   const LABELS = new Set(["play", "continue", "resume"]);
 
+  // Connections and Strands keep the old splash screen in the page, only hidden.
+  // Pressing its button again replays the transition, which flashes the screen.
   function playButton() {
     return [...document.querySelectorAll("button")].find(
       (button) =>
         LABELS.has(button.textContent.trim().toLowerCase()) &&
-        button.getClientRects().length &&
+        button.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
         button.closest('.pz-moment, [class*="_momentContainer_"]') &&
-        !button.closest(".pause-modal"),
+        !button.closest('.pause-modal, [class*="_momentExit"]'),
     );
   }
 
