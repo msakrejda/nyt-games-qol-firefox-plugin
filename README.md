@@ -8,7 +8,8 @@ maximized window on a 1080p display. Requires Firefox 140+.
   until the next board, splash screen, or window resize. Play is pressed for
   you, once per page load. The mouse cursor hides after 3 seconds.
 - **Spelling Bee**: the word list scrolls vertically and jumps to the first two
-  letters typed, highlighting words that match. The honeycomb is larger. The Genius overlay closes after 2 seconds.
+  letters typed, highlighting words that match. The list is wider, with four
+  columns, and the honeycomb is larger. The Genius overlay closes after 2 seconds.
 - **Connections**: arrow keys move between cards, Space selects, Enter submits.
 - **Strands**: larger grid.
 - **Letter Boxed**: the input is focused by default. Space rotates the square 90°

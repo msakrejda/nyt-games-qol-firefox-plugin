@@ -44,3 +44,26 @@
     z-index: 5;
   }
 }
+
+/* NYT splits the width evenly. Give the honeycomb's side only what it needs
+   (it's 290px wide before zoom), and the word list the rest, in four columns. */
+@media (min-width: 1100px) {
+  .sb-content-box {
+    max-width: 1160px !important;
+  }
+
+  .sb-controls-box {
+    flex: 0 0 calc(290px * var(--nytp-bee-zoom, 1) + 30px) !important;
+  }
+
+  .sb-status-box {
+    flex: 1;
+    min-width: 0;
+    width: auto !important;
+  }
+
+  .sb-wordlist-items-pag > li {
+    box-sizing: border-box;
+    width: calc(25% - 25px) !important;
+  }
+}
