@@ -44,6 +44,15 @@
     },
     {
       "matches": [
+        "https://www.nytimes.com/puzzles/spelling-bee*"
+      ],
+      "js": [
+        "src/spelling-bee-yesterday.js"
+      ],
+      "world": "MAIN"
+    },
+    {
+      "matches": [
         "https://www.nytimes.com/games/connections*"
       ],
       "js": [

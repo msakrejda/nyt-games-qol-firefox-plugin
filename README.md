@@ -10,6 +10,8 @@ maximized window on a 1080p display. Requires Firefox 140+.
 - **Spelling Bee**: the word list scrolls vertically and jumps to the first two
   letters typed, highlighting words that match. The list is wider, with four
   columns, and the honeycomb is larger. The Genius overlay closes after 2 seconds.
+  Once a day, if you played yesterday's puzzle without reaching Queen Bee, its
+  answers open first. This doesn't mark that puzzle as revealed on your account.
 - **Connections**: arrow keys move between cards, Space selects, Enter submits.
 - **Strands**: larger grid.
 - **Letter Boxed**: the input is focused by default. Space rotates the square 90°
@@ -32,6 +34,8 @@ resulting `.xpi`.
 - `src/autoplay.js`: presses Play
 - `src/connections.{js,css}`: keyboard control
 - `src/spelling-bee.{js,css}`
+- `src/spelling-bee-yesterday.js`: opens yesterday's answers; runs in the page
+  context to read the game's state
 - `src/letter-boxed.{js,css}`: runs in the page context to intercept canvas drawing
 
 The selectors depend on NYT's markup, so a site redesign can break them.
