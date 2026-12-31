@@ -1,5 +1,6 @@
 /* Replace the horizontally paged word list with a vertically scrolling one.
-   Words run left to right so scroll position follows alphabetical order. */
+   Words run down each column in turn. spelling-bee.js sets the number of rows:
+   as many as fit, or more if the list is too long for that. */
 .sb-wordlist-pag {
   overflow-x: hidden !important;
   overflow-y: auto !important;
@@ -8,8 +9,17 @@
 }
 
 .sb-wordlist-items-pag {
-  flex-flow: row wrap !important;
+  --nytp-columns: 3;
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(var(--nytp-columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--nytp-rows, 18), max-content);
   height: max-content !important;
+}
+
+.sb-wordlist-items-pag > li {
+  box-sizing: border-box;
+  width: auto !important;
 }
 
 .sb-wordlist-scroll-anchor,
@@ -62,9 +72,8 @@
     width: auto !important;
   }
 
-  .sb-wordlist-items-pag > li {
-    box-sizing: border-box;
-    width: calc(25% - 25px) !important;
+  .sb-wordlist-items-pag {
+    --nytp-columns: 4;
   }
 }
 

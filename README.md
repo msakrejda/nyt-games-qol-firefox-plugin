@@ -9,7 +9,7 @@ maximized window on a 1080p display. Requires Firefox 140+.
   you, once per page load. The mouse cursor hides after 3 seconds.
 - **Spelling Bee**: the word list scrolls vertically and jumps to the first two
   letters typed, highlighting words that match. The list is wider, with four
-  columns, and the honeycomb is larger. The Genius overlay closes after 2 seconds.
+  columns read top to bottom, and the honeycomb is larger. The Genius overlay closes after 2 seconds.
   Once a day, if you played yesterday's puzzle without reaching Queen Bee, its
   answers open first. This doesn't mark that puzzle as revealed on your account.
   The answers use the full width, so they rarely need scrolling.

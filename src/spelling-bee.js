@@ -3,6 +3,34 @@
 
   const GENIUS_DISMISS_MS = 2000;
 
+  // --- Lay the word list out in columns ---
+
+  // Fill each column before starting the next. Once the columns are full, make
+  // them all longer, so that the list scrolls vertically.
+  function layOutColumns() {
+    const list = document.querySelector(".sb-wordlist-pag");
+    const words = list?.querySelector(".sb-wordlist-items-pag");
+    const first = words?.firstElementChild;
+    if (!first?.offsetHeight) return;
+    const style = getComputedStyle(words);
+    const { marginTop, marginBottom } = getComputedStyle(first);
+    const rowHeight =
+      first.getBoundingClientRect().height + parseFloat(marginTop) + parseFloat(marginBottom);
+    const height =
+      list.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const columns = Number(style.getPropertyValue("--nytp-columns")) || 3;
+    const rows = Math.max(
+      1,
+      Math.floor(height / rowHeight),
+      Math.ceil(words.children.length / columns),
+    );
+    if (words.style.getPropertyValue("--nytp-rows") !== String(rows)) {
+      words.style.setProperty("--nytp-rows", rows);
+    }
+  }
+
+  addEventListener("resize", () => requestAnimationFrame(layOutColumns));
+
   // --- Scroll the word list to the first two letters typed ---
 
   let lastPrefix = "";
@@ -26,10 +54,21 @@
 
     const items = listItems();
     if (!items.length) return;
+    let matches = items.filter((li) => wordOf(li).startsWith(prefix));
     // With no such word yet, go to where it would be.
-    const item = items.find((li) => wordOf(li) >= prefix) ?? items.at(-1);
-    const offset = item.getBoundingClientRect().top - list.getBoundingClientRect().top;
-    list.scrollTo({ top: list.scrollTop + offset, behavior: "smooth" });
+    if (!matches.length) matches = [items.find((li) => wordOf(li) >= prefix) ?? items.at(-1)];
+
+    // Matches can continue at the top of the next column, so scroll only as far
+    // as needed to show them all, or to the first if they don't all fit.
+    const view = list.getBoundingClientRect();
+    const rects = matches.map((li) => li.getBoundingClientRect());
+    const top = Math.min(...rects.map((r) => r.top)) - view.top;
+    const bottom = Math.max(...rects.map((r) => r.bottom)) - view.top;
+    let offset = 0;
+    if (bottom - top > list.clientHeight) offset = rects[0].top - view.top;
+    else if (top < 0) offset = top;
+    else if (bottom > list.clientHeight) offset = bottom - list.clientHeight;
+    if (offset) list.scrollTo({ top: list.scrollTop + offset, behavior: "smooth" });
   }
 
   // --- Highlight words matching what's typed ---
@@ -74,6 +113,7 @@
   }
 
   function update() {
+    layOutColumns();
     scrollToPrefix();
     highlightMatches();
     watchGenius();
