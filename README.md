@@ -12,6 +12,7 @@ maximized window on a 1080p display. Requires Firefox 140+.
   columns, and the honeycomb is larger. The Genius overlay closes after 2 seconds.
   Once a day, if you played yesterday's puzzle without reaching Queen Bee, its
   answers open first. This doesn't mark that puzzle as revealed on your account.
+  The answers use the full width, so they rarely need scrolling.
 - **Connections**: arrow keys move between cards, Space selects, Enter submits.
 - **Strands**: larger grid.
 - **Letter Boxed**: the input is focused by default. Space rotates the square 90°

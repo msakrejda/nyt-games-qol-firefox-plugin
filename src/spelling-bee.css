@@ -67,3 +67,25 @@
     width: calc(25% - 25px) !important;
   }
 }
+
+/* Answers (yesterday's, or today's once revealed): use the full width, with
+   enough columns that the list doesn't need scrolling. */
+@media (min-width: 1100px) {
+  .sb-modal-frame:has(.sb-modal-wordlist-items) {
+    max-width: calc(100% - 60px) !important;
+    width: 100% !important;
+  }
+
+  .sb-modal-frame .sb-modal-wordlist-items {
+    columns: 9 155px !important;
+  }
+
+  .sb-modal-frame .sb-modal-body:has(.sb-modal-wordlist-items) {
+    padding-bottom: 20px !important;
+    padding-right: var(--horizontal-spacing-7) !important; /* same as the left */
+  }
+
+  .sb-modal-body:has(.sb-modal-wordlist-items) .sb-modal-yesterday-rank {
+    margin-bottom: 16px !important;
+  }
+}
