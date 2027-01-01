@@ -27,8 +27,6 @@
     {
       path: /^\/puzzles\/letter-boxed/,
       board: [".lb-square-container", ".lb-word-container"],
-      // Has the "Yesterday" button, at the right.
-      toolbar: '[class*="Game-module_toolbarContainer__"]',
     },
     {
       path: /^\/crosswords\/game\//,
@@ -92,10 +90,12 @@
     return position === "sticky" || position === "fixed" ? header.offsetHeight : 0;
   }
 
-  // view.css sizes the boards from the space below the header.
+  // The stylesheets size and place things in the space below the header.
   function updateAvailableHeight() {
-    const available = innerHeight - stickyHeaderHeight();
+    const header = stickyHeaderHeight();
+    const available = innerHeight - header;
     const root = document.documentElement.style;
+    root.setProperty("--nytp-header-height", `${header}px`);
     root.setProperty("--nytp-available-height", `${available}px`);
     // Strands' board area is 650px tall by default.
     root.setProperty("--nytp-strands-zoom", clamp((available - 2 * BOTTOM_GAP) / 650, 1, 1.6));
@@ -126,20 +126,11 @@
     let delta;
     if (puzzle.alignBottom && target.name === "board") {
       delta = target.bottom - (innerHeight - BOTTOM_GAP);
-    } else if (toolbarFits(target, header)) {
-      delta = visibleRects([puzzle.toolbar])[0].top - header;
     } else {
       // Center in the space below the header; if it doesn't fit, show the top.
       delta = target.top - header - Math.max(0, spare / 2);
     }
     if (Math.abs(delta) >= 2) scrollBy({ top: delta, behavior: "instant" });
-  }
-
-  // Whether the toolbar can go right below the header without cutting off the board.
-  function toolbarFits(target, header) {
-    if (!puzzle.toolbar || target.name !== "board") return false;
-    const toolbar = visibleRects([puzzle.toolbar])[0];
-    return !!toolbar && target.bottom - toolbar.top <= innerHeight - header;
   }
 
   function schedule() {

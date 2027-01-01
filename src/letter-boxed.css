@@ -14,3 +14,18 @@
 #letter-boxed-word-input:focus {
   outline: none;
 }
+
+/* Pin the toolbar, which has the "Yesterday" button, to the top right corner of
+   the screen, below the page header. view.js sets the header height. */
+@media (min-width: 1025px) {
+  [class*="ToolbarAdapter-module_toolbarContainer__"] {
+    border: 1px solid var(--stroke-tertiary);
+    border-radius: 0 0 0 6px;
+    border-width: 0 0 1px 1px !important;
+    padding: 0 12px !important;
+    position: fixed;
+    right: 0;
+    top: var(--nytp-header-height, 56px);
+    z-index: 50;
+  }
+}
