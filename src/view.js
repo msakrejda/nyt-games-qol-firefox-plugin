@@ -22,7 +22,9 @@
     },
     {
       path: /^\/games\/strands/,
-      board: ['[class*="styles-module_boardWrapper__"]'],
+      board: ['[class*="styles-module_board__"]'],
+      // Leaves room for the current or last found word, shown above the grid.
+      alignBottom: true,
     },
     {
       path: /^\/puzzles\/letter-boxed/,

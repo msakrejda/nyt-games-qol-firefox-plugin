@@ -14,7 +14,8 @@ maximized window on a 1080p display. Requires Firefox 140+.
   answers open first. This doesn't mark that puzzle as revealed on your account.
   The answers use the full width, so they rarely need scrolling.
 - **Connections**: arrow keys move between cards, Space selects, Enter submits.
-- **Strands**: larger grid.
+- **Strands**: larger grid, sitting just above the bottom of the viewport so that
+  the word being entered (or just found) shows above it.
 - **Letter Boxed**: the input is focused by default. Space rotates the square 90°
   clockwise. The toolbar with yesterday's answers is pinned to the top right
   corner of the screen.
